@@ -347,7 +347,7 @@
     if(drawerPreferences)document.querySelector("#drawerProfile .f90-drawer-wallet-card")?.insertAdjacentElement("afterend",drawerPreferences);
     const links = [
       ["/", "الرئيسية", "home"],
-      ["notifications", "الإشعارات", "bell"],
+      ["notifications", "الإشعارات", "tree"],
       ["deposit", "إضافة رصيد", "plus"],
       ["deposits", "دفعاتي", "wallet"],
       ["wallet", "محفظتي", "wallet"],
@@ -408,7 +408,7 @@
       ["", "الرئيسية", "home"],
       ["orders", "طلباتي", "cart"],
       ["notifications", "الإشعارات", "bell"],
-    ].map(([page,label,icon])=>`<a href="#/${page}" data-dock-page="${page}" aria-label="${label}">${I(icon)}<span>${label}</span></a>`).join("");
+    ].map(([page,label,icon])=>`<a href="#/${page}" data-dock-page="${page}" aria-label="${label}">${icon==="tree"?`<svg class="f90-dock-tree" viewBox="0 0 64 72" aria-hidden="true"><path d="m32 2 4 8 9 2-7 6 2 9-8-4-8 4 2-9-7-6 10-2z" fill="#f5d58e"/><path d="M32 15 15 38h10L9 54h17l-8 11h28l-8-11h17L39 38h10z" fill="#27794b" stroke="#d6edca" stroke-width="1.5"/><path d="M29 64h6v7h-6z" fill="#9a5a2a"/><circle cx="26" cy="39" r="3" fill="#c91d40"/><circle cx="40" cy="51" r="3" fill="#f2c879"/><circle cx="27" cy="56" r="3" fill="#c91d40"/></svg>`:I(icon)}<span>${label}</span></a>`).join("");
     $("footer").innerHTML =
       `<div class="container"><div class="footer-grid"><div><img class="f90-footer-logo" src="./assets/icons/icon-192.png" width="54" height="54" alt="شعار F90 Card"><h3>${e(S.settings.store_name || "أف تسعين كارد")}</h3><p>${e(c.footer_ar || "كل عالمك الرقمي في مكان واحد. خدمات تُشترى من محفظتك، وتتابعها من حسابك.")}</p></div><div><h3>عالم المتجر</h3><nav><a href="#/">الأقسام</a><a href="#/wallet">محفظتي</a><a href="#/orders">طلباتي</a>${me?.role === "trader" ? '<a href="#/developers">صفحة التاجر</a>' : ""}</nav></div><div><h3>المعلومات</h3><nav><a href="#/agents">وكلاؤنا</a>${Object.entries(
         {
