@@ -112,3 +112,30 @@ body.f90-snow-paused:before{animation-play-state:paused!important;opacity:.08!im
  .f90-mobile-dock a[data-dock-page=""]::after{content:none!important}
  .f90-mobile-dock a[data-dock-page=""]::before{content:"🎄"!important}
 }
+
+/* Corrected F90 winter / New Year UI */
+.f90-newyear-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:112px;padding:16px clamp(16px,4vw,42px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 76% 50%,rgba(192,20,57,.24),transparent 42%),linear-gradient(105deg,#09090d 0%,#211018 52%,#09090d 100%);border-bottom:1px solid rgba(222,177,103,.25)}
+.f90-newyear-banner:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background:repeating-linear-gradient(120deg,transparent 0 38px,rgba(255,255,255,.025) 39px,transparent 40px 78px)}
+.f90-newyear-copy{max-width:720px;color:#fff4e2;text-align:right}.f90-newyear-kicker{display:block;color:#e8bd70;font-size:11px;font-weight:800;margin-bottom:4px}
+.f90-newyear-copy h2{font-size:clamp(17px,3vw,25px);line-height:1.25;margin:0 0 5px;font-weight:900}.f90-newyear-copy p{font-size:clamp(11px,1.8vw,14px);line-height:1.65;color:#e2d0bb;margin:0 0 4px}.f90-newyear-copy strong{font-size:12px;color:#f2ca7d}
+.f90-newyear-mark{position:relative;display:flex;gap:3px;direction:ltr;flex:0 0 auto;font-size:clamp(35px,7vw,66px);font-weight:1000;line-height:1;letter-spacing:-3px;background:linear-gradient(180deg,#fff2c3 0%,#f4c45f 34%,#b45a22 68%,#ffe6a4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #64290f) drop-shadow(0 7px 9px #0009)}
+.f90-newyear-mark i{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:18px;color:#f6d88e;-webkit-text-fill-color:#f6d88e}
+.f90-snow-layer{position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 18px 24px,#ffffffdd 98%,transparent),radial-gradient(1.5px 1.5px at 72px 96px,#ffffffc9 98%,transparent),radial-gradient(2px 2px at 132px 48px,#e8bd70cc 98%,transparent);background-size:180px 180px,230px 230px,290px 290px;animation:f90-snowfall 22s linear infinite}
+@keyframes f90-snowfall{to{background-position:0 620px,35px 780px,-25px 940px}}
+@media(max-width:520px){.f90-newyear-banner{min-height:104px;padding:13px 12px;gap:8px}.f90-newyear-copy h2{font-size:16px}.f90-newyear-copy p{font-size:10px;max-width:290px}.f90-newyear-mark{font-size:34px;letter-spacing:-2px}}
+@media(max-width:700px){
+ .f90-mobile-dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:8px 8px max(8px,env(safe-area-inset-bottom))!important;min-height:78px!important;background:#fff!important;border-top:1px solid #e8e2dc!important;box-shadow:0 -5px 22px #00000010!important}
+ .f90-mobile-dock:before{content:none!important}
+ .f90-mobile-dock a{min-height:62px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:#888!important;padding:3px 1px!important;overflow:visible!important}
+ .f90-mobile-dock a>svg:not(.f90-dock-tree){display:none!important}
+ .f90-mobile-dock a:before{display:block!important;width:auto!important;height:38px!important;flex:0 0 38px!important;font-size:38px!important;font-weight:1000!important;line-height:1!important;-webkit-mask:none!important;mask:none!important;background:linear-gradient(180deg,#fff1b9 0%,#e7ad36 42%,#a85d13 78%,#ffdf82 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 1px 1px #8c4a10)!important}
+ .f90-mobile-dock a:nth-child(1):before{content:"2"!important}.f90-mobile-dock a:nth-child(2):before{content:"0"!important}.f90-mobile-dock a:nth-child(4):before{content:"2"!important}.f90-mobile-dock a:nth-child(5):before{content:"7"!important}
+ .f90-mobile-dock a[data-dock-page=""]{position:relative!important;min-height:70px!important;margin-top:-9px!important;border-radius:18px!important;background:#d51d43!important;color:#b94b60!important;box-shadow:0 5px 13px #b61a3b26!important}
+ .f90-mobile-dock a[data-dock-page=""]:before{content:none!important}
+ .f90-mobile-dock a[data-dock-page=""] .f90-dock-tree{display:block!important;width:36px!important;height:39px!important;filter:drop-shadow(0 2px 3px #65102055)}
+ .f90-mobile-dock a span{font-size:11px!important;line-height:1.2!important;font-weight:700!important;color:#777!important}
+ .f90-mobile-dock a[data-dock-page=""] span{color:#fff!important}
+ .f90-mobile-dock a:after{content:none!important}
+}
+@media(prefers-reduced-motion:reduce){.f90-snow-layer{animation:none!important}}
+:root[data-theme="cream"] .f90-newyear-banner{background:linear-gradient(105deg,#24151b,#4c1a2a 55%,#24151b)}
