@@ -107,3 +107,8 @@ body.f90-snow-paused:before{animation-play-state:paused!important;opacity:.08!im
  }
  .f90-mobile-dock a[data-dock-page=""]:before{-webkit-mask:none!important;mask:none!important}
 }
+
+@media(max-width:700px){
+ .f90-mobile-dock a[data-dock-page=""]::after{content:none!important}
+ .f90-mobile-dock a[data-dock-page=""]::before{content:"🎄"!important}
+}
