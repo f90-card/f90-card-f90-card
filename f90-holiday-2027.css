@@ -147,3 +147,33 @@ body.f90-snow-paused:before{animation-play-state:paused!important;opacity:.08!im
  .f90-mobile-dock a[data-dock-page=""]>svg:not(.f90-dock-tree){display:block!important;width:29px!important;height:36px!important;padding:4px;border-radius:12px;background:linear-gradient(145deg,#f0d18c,#a86c32 58%,#7d1729);color:#171014;box-shadow:0 4px 12px #b61a3b35}
  .f90-mobile-dock a[data-dock-page=""]:before{content:none!important}
 }
+
+/* Final visual correction based on mobile screenshot */
+.f90-newyear-banner{box-sizing:border-box;width:100%;min-width:0;min-height:150px;padding:20px clamp(14px,4vw,38px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;border:1px solid rgba(224,179,103,.28);border-left:0;border-right:0;background:radial-gradient(ellipse at 15% 50%,rgba(173,21,51,.32),transparent 55%),linear-gradient(120deg,#08090d,#241018 52%,#09090d);overflow:hidden}
+.f90-newyear-copy{grid-column:1;grid-row:1;min-width:0;max-width:none;text-align:right;direction:rtl}
+.f90-newyear-kicker{font-size:12px;letter-spacing:.3px;color:#e8c17b;margin-bottom:7px}
+.f90-newyear-copy h2{font-size:clamp(19px,3.1vw,28px);margin:0 0 8px;color:#fff3dd;text-shadow:0 2px 10px #d9a64c22}
+.f90-newyear-copy p{font-size:clamp(12px,1.7vw,15px);line-height:1.7;margin:0 0 7px;color:#eee2d2;max-width:680px}
+.f90-newyear-copy strong{display:inline-block;font-size:12px;padding:5px 12px;border:1px solid #d9b36a88;border-radius:20px;color:#f7d99a;background:#b51a3b22}
+.f90-newyear-mark{grid-column:2;grid-row:1;font-size:clamp(48px,8vw,82px);gap:0;letter-spacing:-5px;position:relative;padding:5px 12px 9px;border:1px solid #d9b36a88;border-radius:18px;background:linear-gradient(145deg,#39131eaa,#08090dbb);box-shadow:inset 0 1px 0 #fff3,0 8px 25px #0008;filter:drop-shadow(0 3px 0 #622b12) drop-shadow(0 0 14px #c98c3a33)}
+.f90-newyear-mark span{display:inline-block;text-shadow:0 2px 0 #8c4b16,0 4px 0 #6b3513,0 7px 10px #000a}
+.f90-newyear-mark i{right:2px;top:-13px}
+.f90-snow-layer{z-index:2;opacity:.38;background-image:radial-gradient(3px 3px at 18px 24px,#fff 98%,transparent),radial-gradient(2px 2px at 72px 96px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 132px 48px,#e8bd70 98%,transparent),radial-gradient(1.5px 1.5px at 40px 130px,#fff 98%,transparent);background-size:180px 180px,230px 230px,290px 290px,140px 140px;animation:f90-snowfall 16s linear infinite}
+@media(max-width:700px){
+ .f90-newyear-banner{min-height:154px;padding:15px 13px;grid-template-columns:minmax(0,1fr) 92px;gap:9px}
+ .f90-newyear-copy h2{font-size:18px;line-height:1.35}
+ .f90-newyear-copy p{font-size:11px;line-height:1.7;max-width:none}
+ .f90-newyear-mark{font-size:43px;letter-spacing:-3px;padding:8px 6px;border-radius:14px}
+ .f90-newyear-mark i{font-size:14px}
+ .f90-mobile-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .f90-mobile-dock a{min-width:0!important;overflow:visible!important}
+ .f90-mobile-dock a:before{height:36px!important;flex-basis:36px!important;font-size:37px!important;font-weight:1000!important;letter-spacing:-2px!important;text-shadow:0 1px 0 #fff0,0 2px 0 #9a5b18,0 4px 0 #6c3c15,0 6px 8px #0005!important;filter:drop-shadow(0 1px 1px #fff5)!important}
+ .f90-mobile-dock a span{display:block!important;font-size:10px!important;white-space:nowrap!important;color:#777!important}
+ .f90-mobile-dock a:nth-child(5):before{content:none!important}
+ .f90-mobile-dock a:nth-child(5) .f90-dock-tree{display:block!important;width:31px!important;height:37px!important}
+ .f90-mobile-dock a[data-dock-page=""]{margin-top:0!important;min-height:62px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ .f90-mobile-dock a[data-dock-page=""]>svg{display:none!important}
+ .f90-mobile-dock a[data-dock-page=""]:before{content:"⌂"!important;font-size:39px!important;background:linear-gradient(180deg,#fff1b9,#e7ad36 42%,#a85d13 78%,#ffdf82)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+ .f90-mobile-dock a[data-dock-page=""] span{color:#777!important}
+}
+@media(prefers-reduced-motion:reduce){.f90-snow-layer{animation:none!important}}
