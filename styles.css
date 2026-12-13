@@ -3017,3 +3017,93 @@ body:has(#mainContent[data-page]:not([data-page="home"])) #mainContent{backgroun
 .f90-y-verb{background:#059c91}.f90-y-docs .f90-api-code{background:#11263d;color:#d5f7ff}
 .f90-y-alert{background:#fff6e6;border-left:4px solid #df9b2c}
 .f90-y-errors td:first-child{font-family:monospace;color:#0a6888;font-weight:700}
+
+
+/* F90 CARD | 2027 premium interface polish
+   Visual-only layer: no layout, checkout, pricing, wallet, auth, or data behavior changes. */
+:root {
+  --f90-2027-gold: #e8bd70;
+  --f90-2027-gold-soft: rgba(232,189,112,.16);
+  --f90-2027-red-soft: rgba(250,36,68,.12);
+  --f90-2027-glass: rgba(255,255,255,.035);
+}
+html { scroll-padding-top: 90px; }
+body {
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(250,36,68,.055), transparent 34%),
+    radial-gradient(ellipse at 92% 3%, rgba(232,189,112,.075), transparent 29%);
+  background-attachment: fixed;
+}
+.site-header {
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom-color: color-mix(in srgb, var(--gold) 22%, var(--line));
+  box-shadow: 0 8px 30px rgba(0,0,0,.12);
+}
+.top-nav a, .icon-button, .button, button, .f90-mobile-dock a {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease,
+    transform .2s ease, color .2s ease, filter .2s ease;
+}
+.top-nav a:hover {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+  box-shadow: 0 5px 18px rgba(232,189,112,.09);
+}
+.button:not(.secondary):not(.ghost), button[type="submit"] {
+  box-shadow: 0 7px 20px rgba(190,18,53,.17), inset 0 1px 0 rgba(255,255,255,.13);
+}
+.button:not(:disabled):hover, button:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+.button:not(:disabled):active, button:not(:disabled):active {
+  transform: translateY(1px) scale(.99);
+}
+.icon-button:hover {
+  border-color: color-mix(in srgb, var(--gold) 48%, var(--line));
+  background: var(--f90-2027-gold-soft);
+}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--f90-2027-gold);
+  outline-offset: 3px;
+}
+:where(.category-card, .service-card, .product-item, .product-tile, .home-section,
+       .wallet-card, .vip-card, .stat-card, .panel, .modal, .drawer) {
+  border-color: color-mix(in srgb, var(--gold) 13%, var(--line));
+}
+:where(.category-card, .service-card, .product-item, .product-tile) {
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+:where(.category-card, .service-card, .product-item, .product-tile):hover {
+  border-color: color-mix(in srgb, var(--gold) 43%, var(--line));
+  box-shadow: 0 12px 30px rgba(0,0,0,.16), 0 0 0 1px rgba(232,189,112,.045);
+}
+.site-footer {
+  border-top: 1px solid color-mix(in srgb, var(--gold) 22%, var(--line));
+  background-image: linear-gradient(180deg, transparent, rgba(232,189,112,.025));
+}
+.f90-mobile-dock {
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-top-color: color-mix(in srgb, var(--gold) 20%, var(--line));
+}
+:root[data-theme="cream"] body {
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(169,29,61,.045), transparent 34%),
+    radial-gradient(ellipse at 92% 3%, rgba(148,100,35,.07), transparent 29%);
+}
+:root[data-theme="cream"] .site-header,
+:root[data-theme="cream"] .f90-mobile-dock {
+  box-shadow: 0 8px 28px rgba(74,54,28,.07);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.category-card, .service-card, .product-item, .product-tile):hover {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
