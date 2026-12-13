@@ -139,3 +139,11 @@ body.f90-snow-paused:before{animation-play-state:paused!important;opacity:.08!im
 }
 @media(prefers-reduced-motion:reduce){.f90-snow-layer{animation:none!important}}
 :root[data-theme="cream"] .f90-newyear-banner{background:linear-gradient(105deg,#24151b,#4c1a2a 55%,#24151b)}
+
+@media(max-width:700px){
+ .f90-mobile-dock a:nth-child(5):before{content:none!important}
+ .f90-mobile-dock a:nth-child(5) .f90-dock-tree{display:block!important;width:29px!important;height:36px!important;filter:drop-shadow(0 2px 3px #9b642955)}
+ .f90-mobile-dock a[data-dock-page=""] .f90-dock-tree{display:none!important}
+ .f90-mobile-dock a[data-dock-page=""]>svg:not(.f90-dock-tree){display:block!important;width:29px!important;height:36px!important;padding:4px;border-radius:12px;background:linear-gradient(145deg,#f0d18c,#a86c32 58%,#7d1729);color:#171014;box-shadow:0 4px 12px #b61a3b35}
+ .f90-mobile-dock a[data-dock-page=""]:before{content:none!important}
+}
