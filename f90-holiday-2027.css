@@ -99,3 +99,11 @@ body.f90-snow-paused:before{animation-play-state:paused!important;opacity:.08!im
  @keyframes f90-winter-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
 }
 @media(prefers-reduced-motion:reduce){.f90-winter-strip .f90-winter-tree{animation:none}}
+
+@media(max-width:700px){
+ .f90-mobile-dock a:nth-child(1):before,.f90-mobile-dock a:nth-child(2):before,
+ .f90-mobile-dock a:nth-child(4):before,.f90-mobile-dock a:nth-child(5):before{
+  -webkit-mask:none!important;mask:none!important;
+ }
+ .f90-mobile-dock a[data-dock-page=""]:before{-webkit-mask:none!important;mask:none!important}
+}
