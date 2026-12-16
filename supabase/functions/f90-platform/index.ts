@@ -1774,14 +1774,6 @@ async function staff(a: Actor, b: any) {
       p_note: text(b.note),
     });
   }
-  if (action === "staff.order_status_override") {
-    requireRole(a, "manager", "admin");
-    return rpc("f90_admin_order_status_override", {
-      p_actor: a.id, p_id: uuid(b.id), p_status: text(b.status,30),
-      p_note: text(b.note), p_external: text(b.provider_order_id,200) || null,
-      p_cost: a.role === "manager" && b.cost_usd != null && b.cost_usd !== "" ? num(b.cost_usd) : null,
-    });
-  }
   if (action === "staff.order") {
     requireRole(a, "manager", "admin");
     return rpc("f90_order_transition", {
