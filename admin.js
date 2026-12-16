@@ -601,49 +601,28 @@
   function detailOrder(o) {
     S.detail = o;
     const can = ["manager", "admin"].includes(S.me.role);
-    modal(
-      "الطلب #" + o.order_number,
-      `<h3>${e(o.product_name)}</h3><div class="staff-detail-grid">${[
-        ["العميل", o.customer?.display_name],
-        ["رقم الحساب", o.customer?.customer_id],
-        ["المبلغ", C.money(o.total_usd)],
-        ["الكمية", o.quantity],
-        ["الحالة", C.statuses[o.status]],
-        ["التنفيذ", o.fulfillment === "automatic" ? "آلي" : "يدوي"],
-        ["مدة التنفيذ", C.duration(o)],
-        ["مرجع المورّد", o.provider_order_id || "—"],
-        ...(o.supplier_account_name ? [["اسم الحساب من المورّد", o.supplier_account_name]] : []),
-      ]
-        .map(([t, v]) => `<div><small>${t}</small><b>${e(v || "—")}</b></div>`)
-        .join(
-          "",
-        )}</div>${can && o.status==="completed" && o.provider_order_id
-        ? '<div class="actions" style="margin-top:15px"><button type="button" class="button secondary small" data-action="sync-recipient-name" data-id="'+e(o.id)+'">مزامنة اسم الحساب من ياسين كارد</button></div>'
-        : ""}<h3 style="margin-top:22px">بيانات العميل</h3>${Object.entries(
-        o.customer_fields || {},
-      )
-        .map(
-          ([k, v]) =>
-            `<p class="small">${k === "account_id" ? "معرّف الحساب" : e(k)}: <b>${e(v)}</b></p>`,
-        )
-        .join(
-          "",
-        )}${o.status === "review" ? '<div class="notice warning">النتيجة غير مؤكدة. راجع الطلب عند المورّد قبل إعادة التنفيذ أو تأكيد الفشل. أدخل مرجع المورّد إذا ثبت قبوله.</div>' : ""}${
-        can
-          ? `<form id="orderActionForm">${select(
-              "status",
-              "الحالة الجديدة",
-              [
-                ["processing", "قيد التنفيذ"],
-                ["completed", "تم بنجاح"],
-                ["review", "مراجعة الإدارة"],
-                ["failed", "فشل مع استرداد كامل"],
-                ["refunded", "استرداد كامل"],
-              ],
-              o.status,
-            )}${field("provider_order_id", "مرجع الطلب لدى المورّد <small>اختياري</small>", "text", o.provider_order_id || "")}${manager() ? field("cost_usd", "التكلفة الفعلية بالدولار <small>اختياري</small>", "number", o.cost_usd ?? "", 'min="0" step="0.000001"') : ""}${field("note", "ملاحظة تظهر في سجل الطلب", "textarea", "", 'maxlength="2000"')}<button class="button full" type="submit">تأكيد التحديث</button></form>`
-          : ""
-      }`,
+    const fields = [
+      ["معرّف الطلب الداخلي",o.id],["رقم الطلب",o.order_number],
+      ["العميل",o.customer?.display_name],["معرّف العميل F90",o.customer?.customer_id],
+      ["البريد الإلكتروني",o.customer?.email],["معرّف المستخدم",o.user_id],
+      ["الخدمة",o.product_name],["معرّف المنتج",o.product_id],
+      ["المبلغ بالدولار",C.money(o.total_usd)],["الكمية",o.quantity],
+      ["الحالة",C.statuses[o.status]||o.status],["التنفيذ",o.fulfillment],
+      ["المورد",o.provider_id],["خدمة المورد",o.provider_service],
+      ["مرجع طلب المورد",o.provider_order_id],["حالة المورد",o.provider_status],
+      ["اسم الحساب من المورد",o.supplier_account_name],["التكلفة بالدولار",o.cost_usd],
+      ["المبلغ المسترد",o.refunded_usd],["محاولات الإرسال",o.dispatch_attempts],
+      ["تاريخ الإنشاء",C.date(o.created_at)],["آخر تحديث",C.date(o.updated_at)],
+      ["بدء التنفيذ",C.date(o.started_at)],["اكتمال الطلب",C.date(o.completed_at)],
+    ];
+    modal("الطلب #"+o.order_number,
+      `<h3>${e(o.product_name)}</h3><div class="staff-detail-grid">${fields.map(([k,v])=>`<div><small>${e(k)}</small><b style="overflow-wrap:anywhere">${e(v==null||v===""?"—":v)}</b></div>`).join("")}</div>
+      <h3 style="margin-top:20px">بيانات الحساب التي أدخلها العميل</h3>${Object.entries(o.customer_fields||{}).map(([k,v])=>`<p class="small">${e(k)}: <b>${e(typeof v==="object"?JSON.stringify(v):v)}</b></p>`).join("")}
+      <h3 style="margin-top:20px">تفاصيل إضافية</h3><pre class="small" style="white-space:pre-wrap;overflow-wrap:anywhere">${e(JSON.stringify({provider_status:o.provider_status,provider_response:o.provider_response,metadata:o.metadata},null,2))}</pre>
+      ${can?`<div class="notice warning">تعديل الحالة اليدوي لا يغيّر رصيد العميل ولا يرسل طلبًا جديدًا للمورد. استخدم إجراءات الاسترداد المالية المنفصلة عند الحاجة.</div>
+      <form id="orderActionForm">${select("status","الحالة الجديدة",[
+        ["queued","في قائمة الانتظار"],["submitting","جارٍ الإرسال"],["processing","قيد التنفيذ"],["completed","ناجح"],["partial","مكتمل جزئيًا"],["review","مراجعة الإدارة"],["failed","فاشل"],["refunded","مسترد"]
+      ],o.status)}${field("provider_order_id","مرجع الطلب لدى المورد","text",o.provider_order_id||"")}${manager()?field("cost_usd","التكلفة الفعلية بالدولار","number",o.cost_usd??"",'min="0" step="0.000001"'):""}${field("note","سبب التعديل / ملاحظة","textarea","","maxlength=\"2000\"")}<button class="button full" type="submit">حفظ الحالة والتفاصيل</button></form>`:""}
     );
   }
   async function detailDeposit(d) {
@@ -2715,16 +2694,10 @@
       return listPage("users");
     }
     if (form.id === "orderActionForm") {
-      await A.call("staff.order", {
-        id: S.detail.id,
-        status: d.status,
-        note: d.note,
+      await A.call("staff.order_status_override", {
+        id: S.detail.id, status: d.status, note: d.note,
         provider_order_id: d.provider_order_id,
-        cost_usd: manager()
-          ? d.cost_usd === ""
-            ? null
-            : Number(d.cost_usd)
-          : undefined,
+        cost_usd: manager() && d.cost_usd !== "" ? Number(d.cost_usd) : null,
       });
       closeModal();
       toast("تم تحديث الطلب");
