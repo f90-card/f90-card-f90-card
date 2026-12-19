@@ -41,6 +41,29 @@ function message(row:any):string{
      "<b>الوقت:</b> "+escapeHTML(date)+"\n"+
      "<b>مرجع الحساب:</b> <code>"+escapeHTML(id)+"</code>\n"+
      "لا تتضمن الرسالة بريد العميل أو رقم هاتفه أو بيانات خاصة.";
+ if(row.event_type==="order_purchase"){
+  const state=String(d.status||"").toLowerCase();
+  const statusLabel=state==="completed"?"مكتمل":state==="processing"?"قيد التنفيذ":state==="failed"?"فشل":state==="review"?"بحاجة لمراجعة":state==="queued"||state==="submitting"?"قيد الإرسال":"قيد المعالجة";
+  const sale=Number(d.total_usd),cost=Number(d.cost_usd);
+  const profit=Number.isFinite(sale)&&Number.isFinite(cost)?(sale-cost).toFixed(4):"غير متاح";
+  return "🛒 <b>F90 CARD | طلب شراء جديد</b>\n"+
+   "<b>رقم الطلب:</b> <code>"+escapeHTML(d.order_number)+"</code>\n"+
+   "<b>الخدمة:</b> "+escapeHTML(d.product_name||"غير محددة")+"\n"+
+   "<b>المورد:</b> "+escapeHTML(d.provider_name||"غير محدد")+"\n"+
+   "<b>الحالة:</b> "+statusLabel+"\n"+
+   "<b>سعر البيع:</b> "+escapeHTML(d.total_usd??"غير متاح")+" USD\n"+
+   "<b>تكلفة المورد:</b> "+escapeHTML(d.cost_usd??"غير مسجلة")+" USD\n"+
+   "<b>الفرق قبل المصاريف:</b> "+profit+" USD\n"+
+   "<b>وقت الطلب:</b> "+escapeHTML(date);
+ }
+ if(row.event_type==="deposit_approved"){
+  return "✅ <b>F90 CARD | تم اعتماد إيداع</b>\n"+
+   "<b>المبلغ:</b> "+escapeHTML(d.amount)+" "+escapeHTML(d.currency)+"\n"+
+   "<b>القيمة بالدولار:</b> "+escapeHTML(d.usd_amount)+" USD\n"+
+   "<b>طريقة الإيداع:</b> "+escapeHTML(d.method||"غير محددة")+"\n"+
+   "<b>وقت الاعتماد:</b> "+escapeHTML(stamp(d.reviewed_at||d.created_at))+"\n"+
+   "<b>رقم المرجع:</b> <code>"+escapeHTML(id)+"</code>";
+ }
  if(row.event_type==="order_manual")
    return "📦 <b>F90 CARD | طلب يدوي جديد</b>\n"+
      "<b>الخدمة:</b> "+escapeHTML(d.product_name)+"\n"+
