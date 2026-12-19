@@ -760,7 +760,7 @@ async function work() {
             .from("f90_orders")
             .update({
               provider_status: text(data.status, 100),
-              next_sync_at: new Date(Date.now() + 120000).toISOString(),
+              next_sync_at: new Date(Date.now() + 30000).toISOString(),
             })
             .eq("id", o.id);
       }
@@ -780,7 +780,7 @@ async function work() {
       else
         await db
           .from("f90_orders")
-          .update({ next_sync_at: new Date(Date.now() + 300000).toISOString() })
+          .update({ next_sync_at: new Date(Date.now() + 60000).toISOString() })
           .eq("id", o.id);
     }
     processed++;
