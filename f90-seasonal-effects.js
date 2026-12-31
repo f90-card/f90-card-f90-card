@@ -83,8 +83,7 @@
   }
   function createTicket() {
     if (document.querySelector(".f90-newyear-ticket-wrap")) return;
-    const seenKey="f90-newyear-ticket-seen-2027-v3";
-    try { if (sessionStorage.getItem(seenKey)) return; sessionStorage.setItem(seenKey,"1"); } catch {}
+    // Show the ticket on every fresh page load; closing it only dismisses the current view.
     const wrap=make("div","f90-newyear-ticket-wrap");
     wrap.innerHTML='<div class="f90-newyear-ticket" role="dialog" aria-modal="true" aria-labelledby="f90TicketTitle"><button type="button" class="f90-newyear-ticket-close" aria-label="إغلاق">×</button><div class="f90-ticket-topline">F90 CARD · NEW YEAR 2027</div><div class="f90-newyear-ticket-brand">F90 <span>CARD</span></div><div class="f90-ticket-headline">Happy New Year</div><div class="f90-newyear-ticket-year">2027</div><div class="f90-newyear-ticket-rule"></div><h2 id="f90TicketTitle">مفاجأة العام الجديد</h2><p>كل عام وأنتم بخير من عائلة F90 CARD</p><div class="f90-ticket-count-label">العد التنازلي حتى الساعة 1:00 صباحاً</div><div class="f90-ticket-countdown" dir="ltr"><span><b data-hours>00</b><small>ساعة</small></span><i>:</i><span><b data-minutes>00</b><small>دقيقة</small></span><i>:</i><span><b data-seconds>00</b><small>ثانية</small></span></div><div class="f90-newyear-ticket-stamp">F90<br>2027</div><a class="f90-ticket-visit" href="https://f90card.online/#/">الدخول إلى متجر F90 CARD <span>↗</span></a><small class="f90-ticket-note">تفاصيل المفاجآت تُعلن لاحقاً عبر الموقع الرسمي</small></div>';
     let ticker=null;
