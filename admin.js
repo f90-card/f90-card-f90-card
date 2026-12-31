@@ -2252,7 +2252,6 @@
       )
         publicListPage(page);
       else if (page === "christmas") await christmasCampaign();
-      else if (page === "christmas") await christmasCampaign();
       else if (page === "settings") await settings();
       else if (page === "salary-requests") {
         main.innerHTML=head("طلبات رواتب Xena Live","طلبات السحب مستقلة عن بقية الإيداعات، ويمكنك اعتمادها أو رفضها بعد فحص الإيصال.");
