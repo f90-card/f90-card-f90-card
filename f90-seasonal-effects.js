@@ -82,15 +82,29 @@
     syncPanel();
   }
   function createTicket() {
-    if (document.querySelector(".f90-newyear-ticket")) return;
-    const seenKey="f90-newyear-ticket-seen-2027";
+    if (document.querySelector(".f90-newyear-ticket-wrap")) return;
+    const seenKey="f90-newyear-ticket-seen-2027-v2";
     try { if (sessionStorage.getItem(seenKey)) return; sessionStorage.setItem(seenKey,"1"); } catch {}
     const wrap=make("div","f90-newyear-ticket-wrap");
-    wrap.innerHTML='<div class="f90-newyear-ticket" role="dialog" aria-modal="true" aria-labelledby="f90TicketTitle"><button type="button" class="f90-newyear-ticket-close" aria-label="إغلاق">×</button><div class="f90-newyear-ticket-brand">F90 <span>CARD</span></div><div class="f90-newyear-ticket-year">2027</div><div class="f90-newyear-ticket-rule"></div><h2 id="f90TicketTitle">تذكرة مفاجأة العام الجديد</h2><p>كل عام وأنتم بخير من عائلة F90 CARD</p><div class="f90-newyear-ticket-stamp">SPECIAL<br>GIFT</div><small>احتفظ بهذه اللحظة… المفاجآت قادمة</small></div>';
-    const close=()=>wrap.remove();
-    wrap.querySelector("button").addEventListener("click",close);
-    wrap.addEventListener("click",ev=>{if(ev.target===wrap)close()});
-    document.addEventListener("keydown",function esc(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",esc)}});
+    wrap.innerHTML='<div class="f90-newyear-ticket" role="dialog" aria-modal="true" aria-labelledby="f90TicketTitle"><button type="button" class="f90-newyear-ticket-close" aria-label="إغلاق">×</button><div class="f90-ticket-topline">F90 CARD · NEW YEAR 2027</div><div class="f90-newyear-ticket-brand">F90 <span>CARD</span></div><div class="f90-ticket-headline">Happy New Year</div><div class="f90-newyear-ticket-year">2027</div><div class="f90-newyear-ticket-rule"></div><h2 id="f90TicketTitle">مفاجأة العام الجديد</h2><p>كل عام وأنتم بخير من عائلة F90 CARD</p><div class="f90-ticket-count-label">العد التنازلي حتى الساعة 1:00 صباحاً</div><div class="f90-ticket-countdown" dir="ltr"><span><b data-hours>00</b><small>ساعة</small></span><i>:</i><span><b data-minutes>00</b><small>دقيقة</small></span><i>:</i><span><b data-seconds>00</b><small>ثانية</small></span></div><div class="f90-newyear-ticket-stamp">F90<br>2027</div><a class="f90-ticket-visit" href="https://f90card.online/#/">الدخول إلى متجر F90 CARD <span>↗</span></a><small class="f90-ticket-note">تفاصيل المفاجآت تُعلن لاحقاً عبر الموقع الرسمي</small></div>';
+    let ticker=null;
+    const updateCountdown=()=>{
+      const target=new Date(2027,0,1,1,0,0,0).getTime();
+      const remaining=Math.max(0,target-Date.now());
+      const h=wrap.querySelector("[data-hours]"),m=wrap.querySelector("[data-minutes]"),s=wrap.querySelector("[data-seconds]");
+      if(!h||!m||!s)return;
+      h.textContent=String(Math.floor(remaining/3600000)).padStart(2,"0");
+      m.textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");
+      s.textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0");
+      if(remaining===0){wrap.querySelector(".f90-ticket-count-label").textContent="بدأت أجواء عام 2027";clearInterval(ticker);}
+    };
+    const close=()=>{clearInterval(ticker);wrap.remove();};
+    wrap.querySelector(".f90-newyear-ticket-close").addEventListener("click",close);
+    wrap.addEventListener("click",ev=>{if(ev.target===wrap)close();});
+    const esc=ev=>{if(ev.key==="Escape"){close();document.removeEventListener("keydown",esc);}};
+    document.addEventListener("keydown",esc);
+    document.body.appendChild(wrap);
+    updateCountdown();ticker=setInterval(updateCountdown,1000);
   }
   function init() {
     layer = make("div", "f90-seasonal-layer");
