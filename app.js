@@ -735,6 +735,7 @@
   }
   function home() {
     const c = S.settings.config;
+    renderChristmasCampaign(c);
     // Show the existing full introduction once per browser, without changing
     // its markup, settings or artwork. It remains accessible from the drawer.
     let introAlreadyShown = false;
@@ -957,7 +958,7 @@
     if (price) price.setAttribute("aria-busy","true");
     try {
       // Only the authoritative quote from the server unlocks checkout.
-      const quote = await A.call("quote", {product_id:p.id, quantity:qty});
+      const quote = await A.call("quote", {product_id:p.id, quantity:qty, christmas_campaign:true});
       if (!f.isConnected || f !== $("checkoutForm") || seq !== S.quoteSeq ||
           Number(f.elements.quantity?.value || 1) !== qty) return;
       S.quote = quote;
@@ -2174,6 +2175,7 @@
           fields,
           idempotency_key: reference,
           expected_total_usd: S.quote.total_usd,
+          christmas_campaign:true,
         });
       } catch (error) {
         if (!error.uncertain) throw error;
@@ -2584,6 +2586,9 @@
           throw new Error(
             "تعذّر دخول جوجل. يحتاج الربط إلى تفعيل مزوّد جوجل من الإدارة",
           );
+      } else if (action === "christmas-ticket-continue") {
+        closeModal();
+        toast("تم عرض تذكرة المفاجأة. سيظهر الخصم تلقائياً عند الشراء خلال مدة الحملة.");
       } else if (action === "confirm-wallet-checkout") {
         const pending = pendingCheckout;
         pendingCheckout = null;
