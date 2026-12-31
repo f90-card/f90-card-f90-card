@@ -1003,6 +1003,33 @@ async function catalogSave(a: Actor, b: any) {
 }
 async function staff(a: Actor, b: any) {
   const action = b.action;
+  if(action==="staff.christmas.save"){
+    requireRole(a,"manager");
+    if(a.keyId) throw new AppError("F90_FORBIDDEN");
+    const c=b.campaign||{};
+    const percent=num(c.discount_percent,0.01,10);
+    const validUrl=(v:any)=>{if(!v)return "";try{const u=new URL(String(v));if(u.protocol!=="https:"||u.username||u.password)throw new Error();return u.href;}catch{throw new AppError("F90_FIELDS",400,"رابط البنر يجب أن يكون HTTPS صالحًا");}};
+    const start=c.start_at?new Date(c.start_at):null,end=c.end_at?new Date(c.end_at):null;
+    if((start&&!Number.isFinite(start.getTime()))||(end&&!Number.isFinite(end.getTime()))||(start&&end&&end<=start))throw new AppError("F90_FIELDS");
+    if(!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(String(c.surprise_time||"13:00")))throw new AppError("F90_FIELDS");
+    const row=check(await db.from("site_settings").select("config").eq("id",1).single());
+    const current=row.config?.christmas_2027||{};
+    const campaign={
+      enabled:c.enabled===true,snow_enabled:c.snow_enabled!==false,
+      lights_enabled:c.lights_enabled!==false,ticket_enabled:c.ticket_enabled!==false,
+      banner_url:validUrl(c.banner_url||current.banner_url),
+      banner_link:validUrl(c.banner_link),
+      start_at:start?start.toISOString():null,end_at:end?end.toISOString():null,
+      surprise_time:String(c.surprise_time||"13:00"),discount_percent:percent,
+      ticket_title:text(c.ticket_title,100)||"مفاجأة العام الجديد",
+      ticket_message:text(c.ticket_message,500)||"هدية خاصة من F90 CARD بمناسبة عام 2027."
+    };
+    check(await db.from("site_settings").update({config:{...row.config,christmas_2027:campaign}}).eq("id",1).select("id").single());
+    await auditSafe(a.id,"christmas.configure","christmas-2027",{enabled:campaign.enabled,discount_percent:campaign.discount_percent,has_banner:!!campaign.banner_url});
+    return {saved:true,campaign};
+  }
+
+  const action = b.action;
   if (action === "staff.radio.status") {
     requireRole(a, "manager");
     const [row, src] = await Promise.all([
@@ -2575,6 +2602,21 @@ Deno.serve(async (req: Request) => {
       if(selected.direct_audio_url)
         return out({url:selected.direct_audio_url,mode:"audio"});
       throw new AppError("F90_NOT_FOUND",404,"لم يُحدّد مصدر للراديو");
+    }
+    if(action==="christmas.ticket"){
+      if(!a||a.keyId)throw new AppError("F90_AUTH");
+      protect(a);
+      const settings=check(await db.from("site_settings").select("config").eq("id",1).single());
+      const c=settings.config?.christmas_2027||{};
+      const now=Date.now(),start=c.start_at?Date.parse(c.start_at):-Infinity,end=c.end_at?Date.parse(c.end_at):Infinity;
+      if(c.enabled!==true||c.ticket_enabled===false||now<start||now>=end)return out({eligible:false});
+      const localTime=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+      if(localTime<String(c.surprise_time||"13:00"))return out({eligible:false});
+      const existing=check(await db.from("f90_christmas_2027_redemptions").select("ticket_number,status,discount_percent").eq("user_id",a.id).maybeSingle());
+      if(existing)return out({eligible:existing.status==="issued",ticket_number:existing.ticket_number,discount_percent:existing.discount_percent,status:existing.status});
+      const ticketNumber="F90-27-"+crypto.randomUUID().replace(/-/g,"").slice(0,10).toUpperCase();
+      const created=check(await db.from("f90_christmas_2027_redemptions").insert({user_id:a.id,ticket_number:ticketNumber,discount_percent:Math.min(10,Number(c.discount_percent)||1.5)}).select("ticket_number,status,discount_percent").single());
+      return out({eligible:true,...created});
     }
     if (action === "catalog" || action === "health")
       return out(
