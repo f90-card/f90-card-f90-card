@@ -2944,3 +2944,28 @@ body{background-image:radial-gradient(ellipse at 75% 7%,var(--f90-page-glow),tra
 @media(max-width:900px){.f90-about-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.f90-about-split{grid-template-columns:minmax(0,1fr)}.f90-about-art{min-height:250px}.f90-about-art img{max-height:210px}.f90-about-feature{padding:20px}.f90-about-number{margin-bottom:12px}}
 @media(max-width:420px){.f90-about-features{grid-template-columns:1fr}.f90-about-hero{padding:22px 17px}.f90-about-cta .button{flex:1 1 100%}.f90-about-copy h1{font-size:37px}.f90-about-art{padding:15px}.f90-about-feature{padding:17px}}
+
+/* Independent F90 Christmas 2027 campaign */
+.f90-christmas-decoration{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden;contain:strict}
+.f90-christmas-decoration i{position:absolute;top:-28px;color:#fff;text-shadow:0 0 8px #bde7ff;opacity:.85;font-style:normal;animation:f90-christmas-fall linear infinite}
+@keyframes f90-christmas-fall{to{transform:translate3d(34px,110vh,0) rotate(360deg)}}
+.f90-christmas-banner{display:block;width:100%;max-width:1029px;margin:12px auto 16px;border-radius:18px;overflow:hidden;border:1px solid #d8ac4e;box-shadow:0 0 0 2px #6e131d,0 8px 28px #0007;position:relative;z-index:1}
+.f90-christmas-banner img{display:block;width:100%;height:auto;aspect-ratio:1029/345;object-fit:cover}
+.f90-christmas-lights body:before{content:"";position:fixed;inset:4px;z-index:34;pointer-events:none;border:2px solid #e9bd57;border-radius:12px;box-shadow:inset 0 0 12px #e9bd5750,0 0 12px #df9e4340;animation:f90-christmas-frame 3.5s ease-in-out infinite alternate}
+@keyframes f90-christmas-frame{to{filter:brightness(1.35);box-shadow:inset 0 0 18px #e9bd57a0,0 0 18px #df9e4380}}
+.f90-christmas-ticket{overflow:hidden;border-radius:22px;border:1px solid #d6aa54;background:#100c0c;box-shadow:0 12px 48px #0009;color:#fff;text-align:center}
+.f90-christmas-ticket-top{padding:18px 18px 22px;background:linear-gradient(145deg,#090a10,#4a0813 65%,#100c0c);border-bottom:2px dashed #e9bf61}
+.f90-christmas-ticket-top img{height:35px;max-width:130px;object-fit:contain}
+.f90-christmas-ticket-top>span{display:block;font-size:54px;font-weight:1000;color:#f1bf53;text-shadow:0 2px 0 #6e3712,0 0 18px #f5c451}
+.f90-christmas-ticket-top h2{margin:4px 0;color:#fff}
+.f90-christmas-ticket-top p{margin:8px 0 0;color:#f4d9a2}
+.f90-christmas-ticket-body{padding:22px 18px 18px;background:radial-gradient(circle at 50% 10%,#47101a,#120d0e 70%);display:grid;gap:10px;justify-items:center}
+.f90-christmas-discount{font-size:clamp(48px,14vw,76px);font-weight:1000;line-height:1;color:#f6cb69;text-shadow:0 2px #a45e20,0 0 18px #dca83e}
+.f90-christmas-ticket-body h3{margin:0}
+.f90-christmas-code{font:700 13px monospace;letter-spacing:2px;padding:8px 16px;border:1px dashed #e1b955;border-radius:10px;color:#ffe3a3}
+.f90-christmas-ticket .button{background:linear-gradient(90deg,#a40d21,#fa243f);border:1px solid #f7c65d;box-shadow:0 0 18px #d51b3c55}
+.f90-christmas-admin{max-width:900px}
+.f90-christmas-admin-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;background:linear-gradient(120deg,#090a10,#4c0c18);color:#fff}
+.f90-christmas-admin-head h2{margin:8px 0}
+.f90-christmas-admin-mark{font-size:48px;font-weight:1000;color:#f1c35d}
+@media(prefers-reduced-motion:reduce){.f90-christmas-decoration,.f90-christmas-lights body:before{display:none!important}}
