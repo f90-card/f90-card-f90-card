@@ -1030,6 +1030,34 @@ async function staff(a: Actor, b: any) {
   }
 
   const action = b.action;
+  if (action === "staff.christmas.save") {
+    requireRole(a, "manager");
+    if (a.keyId) throw new AppError("F90_FORBIDDEN");
+    const c=b.campaign||{};
+    const percent=num(c.discount_percent,0.01,10);
+    const validUrl=(v:any)=>{
+      if(!v)return "";
+      try{const u=new URL(String(v));if(u.protocol!=="https:"||u.username||u.password)throw new Error();return u.href;}
+      catch{throw new AppError("F90_FIELDS",400,"رابط البنر يجب أن يكون HTTPS صالحًا");}
+    };
+    const start=c.start_at?new Date(c.start_at):null,end=c.end_at?new Date(c.end_at):null;
+    if((start&&!Number.isFinite(start.getTime()))||(end&&!Number.isFinite(end.getTime()))||(start&&end&&end<=start))throw new AppError("F90_FIELDS");
+    if(!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(String(c.surprise_time||"13:00")))throw new AppError("F90_FIELDS");
+    const row=check(await db.from("site_settings").select("config").eq("id",1).single());
+    const current=row.config?.christmas_2027||{};
+    const campaign={
+      enabled:c.enabled===true,snow_enabled:c.snow_enabled!==false,
+      lights_enabled:c.lights_enabled!==false,ticket_enabled:c.ticket_enabled!==false,
+      banner_url:validUrl(c.banner_url||current.banner_url),banner_link:validUrl(c.banner_link),
+      start_at:start?start.toISOString():null,end_at:end?end.toISOString():null,
+      surprise_time:String(c.surprise_time||"13:00"),discount_percent:percent,
+      ticket_title:text(c.ticket_title,100)||"مفاجأة العام الجديد",
+      ticket_message:text(c.ticket_message,500)||"هدية خاصة من F90 CARD بمناسبة عام 2027."
+    };
+    check(await db.from("site_settings").update({config:{...row.config,christmas_2027:campaign}}).eq("id",1).select("id").single());
+    await auditSafe(a.id,"christmas.configure","christmas-2027",{enabled:campaign.enabled,discount_percent:campaign.discount_percent,has_banner:!!campaign.banner_url});
+    return {saved:true,campaign};
+  }
   if (action === "staff.radio.status") {
     requireRole(a, "manager");
     const [row, src] = await Promise.all([
@@ -2634,6 +2662,8 @@ Deno.serve(async (req: Request) => {
     if (a?.keyId)
       usage = { key_id: a.keyId, user_id: a.id, action };
     if (action === "quote") {
+      if (b.christmas_campaign && !a) throw new AppError("F90_AUTH");
+
       if (a?.keyId) scoped(a, "orders");
       return out(
         await rpc("f90_quote", {
@@ -2641,6 +2671,7 @@ Deno.serve(async (req: Request) => {
           p_product: quoteProductId!,
           p_quantity: integer(b.quantity || 1),
           p_coupon: "",
+          p_christmas_campaign: b.christmas_campaign===true,
         }),
       );
     }
@@ -2802,6 +2833,7 @@ Deno.serve(async (req: Request) => {
       }
       // Resolve existing paid references before checking current supplier availability.
       await assertProviderAvailable(product);
+      const christmasEnabled=b.christmas_campaign===true;
       const expected =
         b.expected_total_usd ??
         (a.keyId
@@ -2811,6 +2843,7 @@ Deno.serve(async (req: Request) => {
                 p_product: product,
                 p_quantity: requestedQuantity,
                 p_coupon: "",
+                p_christmas_campaign: christmasEnabled,
               })
             ).total_usd
           : null);
@@ -2822,6 +2855,7 @@ Deno.serve(async (req: Request) => {
         p_key: reference,
         p_expected: expected,
         p_coupon: "",
+        p_christmas_campaign: christmasEnabled,
       });
       if (a.keyId)
         await db
