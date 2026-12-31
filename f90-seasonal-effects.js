@@ -1,0 +1,94 @@
+/* F90 seasonal ambience: isolated, lightweight and independent from store/auth flows. */
+(() => {
+  "use strict";
+  const KEY = "f90-seasonal-settings-v1";
+  const defaults = { enabled: true, effect: "snow", intensity: "soft", border: true, popup: false };
+  const allowed = new Set(["snow", "gold", "confetti", "lights", "rain", "none"]);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const read = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      return { ...defaults, ...saved, effect: allowed.has(saved.effect) ? saved.effect : defaults.effect };
+    } catch { return { ...defaults }; }
+  };
+  let settings = read(), layer, timer, panel;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch {} };
+  const make = (tag, cls, parent = document.body) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    parent.appendChild(node);
+    return node;
+  };
+  function draw() {
+    if (!layer) return;
+    layer.replaceChildren();
+    layer.hidden = !settings.enabled || settings.effect === "none" || reduced.matches;
+    document.documentElement.classList.toggle("f90-seasonal-border", settings.enabled && settings.border && !reduced.matches);
+    if (layer.hidden) return;
+    const symbols = {
+      snow: ["❄", "❅", "❆"], gold: ["✦", "✧", "·"], confetti: ["✦", "●", "◆", "✧"],
+      lights: ["●"], rain: ["╱", "│", "╲"]
+    }[settings.effect] || [];
+    const count = settings.intensity === "strong" ? 38 : 19;
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "f90-seasonal-particle f90-seasonal-" + settings.effect;
+      p.textContent = symbols[(i * 7) % symbols.length];
+      p.style.setProperty("--sx", ((i * 47) % 100) + "%");
+      p.style.setProperty("--sd", "-" + ((i * 11) % 24) + "s");
+      p.style.setProperty("--st", (settings.effect === "rain" ? 3.5 : 12 + (i * 5) % 13) + "s");
+      p.style.setProperty("--ss", (0.65 + (i % 5) * 0.16).toFixed(2));
+      fragment.appendChild(p);
+    }
+    layer.appendChild(fragment);
+  }
+  function syncPanel() {
+    if (!panel) return;
+    panel.querySelector('[name="enabled"]').checked = settings.enabled;
+    panel.querySelector('[name="effect"]').value = settings.effect;
+    panel.querySelector('[name="intensity"]').value = settings.intensity;
+    panel.querySelector('[name="border"]').checked = settings.border;
+  }
+  function createPanel() {
+    const toggle = make("button", "f90-seasonal-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", "تشغيل أو إيقاف المؤثرات");
+    toggle.title = "مؤثرات F90";
+    toggle.textContent = "✦";
+    panel = make("section", "f90-seasonal-panel");
+    panel.hidden = true;
+    panel.setAttribute("aria-label", "إعدادات المؤثرات");
+    panel.innerHTML = `
+      <div class="f90-seasonal-panel-head"><strong>أجواء F90</strong><button type="button" data-close aria-label="إغلاق">×</button></div>
+      <label class="f90-seasonal-switch"><span>تشغيل المؤثرات</span><input name="enabled" type="checkbox"></label>
+      <label>التأثير<select name="effect">
+        <option value="snow">تساقط الثلوج</option><option value="gold">لمعات ذهبية</option>
+        <option value="confetti">قصاصات احتفالية</option><option value="lights">أضواء ملونة</option>
+        <option value="rain">مطر ناعم</option><option value="none">بدون مؤثر</option>
+      </select></label>
+      <label>الكثافة<select name="intensity"><option value="soft">هادئ</option><option value="strong">أوضح</option></select></label>
+      <label class="f90-seasonal-switch"><span>إطار أضواء حول الشاشة</span><input name="border" type="checkbox"></label>
+      <p>الإعدادات تحفظ على هذا الجهاز، ويمكنك إيقاف الحركة بالكامل.</p>`;
+    toggle.addEventListener("click", () => { panel.hidden = !panel.hidden; toggle.setAttribute("aria-expanded", String(!panel.hidden)); });
+    panel.querySelector("[data-close]").addEventListener("click", () => { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); });
+    panel.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target.name === "enabled" || target.name === "border") settings[target.name] = target.checked;
+      else if (target.name === "effect" || target.name === "intensity") settings[target.name] = target.value;
+      save(); draw(); syncPanel();
+    });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") panel.hidden = true; });
+    syncPanel();
+  }
+  function init() {
+    layer = make("div", "f90-seasonal-layer");
+    layer.setAttribute("aria-hidden", "true");
+    createPanel();
+    draw();
+    reduced.addEventListener?.("change", draw);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
