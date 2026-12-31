@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const KEY = "f90-seasonal-settings-v1";
-  const defaults = { enabled: true, effect: "snow", intensity: "soft", border: true, popup: false };
+  const defaults = { enabled: true, effect: "snow", intensity: "soft", border: true, popup: true };
   const allowed = new Set(["snow", "gold", "confetti", "lights", "rain", "none"]);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const read = () => {
@@ -81,11 +81,23 @@
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") panel.hidden = true; });
     syncPanel();
   }
+  function createTicket() {
+    if (document.querySelector(".f90-newyear-ticket")) return;
+    const seenKey="f90-newyear-ticket-seen-2027";
+    try { if (sessionStorage.getItem(seenKey)) return; sessionStorage.setItem(seenKey,"1"); } catch {}
+    const wrap=make("div","f90-newyear-ticket-wrap");
+    wrap.innerHTML='<div class="f90-newyear-ticket" role="dialog" aria-modal="true" aria-labelledby="f90TicketTitle"><button type="button" class="f90-newyear-ticket-close" aria-label="إغلاق">×</button><div class="f90-newyear-ticket-brand">F90 <span>CARD</span></div><div class="f90-newyear-ticket-year">2027</div><div class="f90-newyear-ticket-rule"></div><h2 id="f90TicketTitle">تذكرة مفاجأة العام الجديد</h2><p>كل عام وأنتم بخير من عائلة F90 CARD</p><div class="f90-newyear-ticket-stamp">SPECIAL<br>GIFT</div><small>احتفظ بهذه اللحظة… المفاجآت قادمة</small></div>';
+    const close=()=>wrap.remove();
+    wrap.querySelector("button").addEventListener("click",close);
+    wrap.addEventListener("click",ev=>{if(ev.target===wrap)close()});
+    document.addEventListener("keydown",function esc(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",esc)}});
+  }
   function init() {
     layer = make("div", "f90-seasonal-layer");
     layer.setAttribute("aria-hidden", "true");
     createPanel();
     draw();
+    if (settings.popup) setTimeout(createTicket, 900);
     reduced.addEventListener?.("change", draw);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
   }
