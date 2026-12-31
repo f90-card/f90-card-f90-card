@@ -44,3 +44,42 @@
 @keyframes f90-ticket-in{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.f90-newyear-banner{border-radius:13px;margin-bottom:10px}.f90-newyear-ticket{padding:30px 18px 23px}}
 @media(prefers-reduced-motion:reduce){.f90-newyear-ticket-wrap{animation:none}}
+
+
+/* 2027 premium winter campaign refinement */
+.f90-newyear-banner{min-height:clamp(210px,33.55vw,345px);aspect-ratio:1029/345;border:1px solid #e5bd69;border-radius:18px;background:radial-gradient(ellipse at 50% 52%,#8c1427 0,rgba(91,8,23,.72) 24%,transparent 55%),radial-gradient(ellipse at 12% 100%,#20344c 0,transparent 35%),linear-gradient(110deg,#03050a 0%,#10121b 43%,#160b12 72%,#03050a 100%);box-shadow:0 16px 48px #000b,0 0 26px #d6a64d30,inset 0 0 0 5px #d4ad5b20}
+.f90-newyear-banner:before{inset:7px;border:1px solid #e6c77b;border-radius:13px;box-shadow:inset 0 0 20px #e6b54b16}
+.f90-newyear-banner:after{inset:13px;border:1px solid #f9e2a72c}
+.f90-newyear-lights{position:absolute;z-index:2;top:0;left:0;right:0;height:32px;text-align:center;white-space:nowrap;overflow:hidden;color:#f6d18a;font-size:clamp(10px,2vw,20px);letter-spacing:clamp(2px,1vw,12px);text-shadow:0 0 7px #ffb64a,0 0 16px #f22}
+.f90-newyear-lights:after{content:"";position:absolute;top:0;left:3%;right:3%;height:2px;background:linear-gradient(90deg,#e8b75d,#e52b43,#f7d47c,#1c9d70,#e8b75d);box-shadow:0 0 10px #e8b75d}
+.f90-newyear-scene{position:absolute;inset:0;pointer-events:none}
+.f90-newyear-tree{position:absolute;left:4%;bottom:8%;font-size:clamp(38px,8vw,92px);filter:drop-shadow(0 0 12px #ffb33d88)}
+.f90-newyear-snowman{position:absolute;left:16%;bottom:7%;font-size:clamp(30px,6vw,66px);filter:drop-shadow(0 0 10px #fff8)}
+.f90-newyear-gift{position:absolute;right:5%;bottom:8%;font-size:clamp(35px,7vw,80px);filter:drop-shadow(0 0 13px #e7ae4a88)}
+.f90-newyear-banner-inner{z-index:3;width:72%;margin:auto;padding:30px 8px 20px;gap:clamp(2px,.7vw,8px)}
+.f90-newyear-banner-inner strong{font-size:clamp(18px,3vw,36px);color:#fff3d9;text-shadow:0 3px 16px #f52a4a99}
+.f90-newyear-banner-inner>i{font-size:clamp(55px,11vw,126px);font-style:italic;letter-spacing:.025em;color:#f4d17d;background:linear-gradient(180deg,#fff5c8 4%,#d99b38 40%,#fff0a9 53%,#a94b19 85%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #4d1c16) drop-shadow(0 0 18px #ed333c)}
+.f90-newyear-banner-inner>b{right:10%;top:35%;color:#ffe2a0}
+.f90-newyear-side-copy{position:absolute;z-index:4;right:4%;top:40%;color:#f8dca0;text-align:right;font-size:clamp(10px,1.55vw,17px);font-weight:900;line-height:1.7;text-shadow:0 2px 9px #000}
+.f90-newyear-site-link{display:inline-flex;align-items:center;gap:9px;margin-top:4px;padding:7px 19px;border:1px solid #f1c86b;border-radius:999px;background:linear-gradient(180deg,#a91c2b,#4c0712);color:#fff!important;text-decoration:none;font-size:clamp(10px,1.25vw,14px);font-weight:900;box-shadow:0 0 15px #eea43e55,inset 0 1px #fff5}
+.f90-newyear-site-link span{font-size:18px;color:#ffe19a}
+.f90-newyear-ticket{width:min(490px,94vw);padding:30px 25px 23px;border-radius:7px;background:radial-gradient(ellipse at 50% 0,#94152a 0,transparent 48%),radial-gradient(ellipse at 50% 100%,#8a401c 0,transparent 32%),linear-gradient(145deg,#07080d,#171018 52%,#05060a);border:2px solid #e9c56e;box-shadow:0 28px 90px #000e,0 0 0 6px #e4b95b35,0 0 36px #f0b74b35,inset 0 0 35px #f02a401c}
+.f90-newyear-ticket:before{inset:8px;border:1px dashed #f4d68b;border-radius:3px}
+.f90-newyear-ticket-close{z-index:3;left:12px;top:12px;width:37px;height:37px;border:2px solid #e8c36d;background:#0a0a0e;color:#fff;font-size:26px;box-shadow:0 0 13px #edc36c55}
+.f90-ticket-topline{color:#eacb83;font-size:10px;letter-spacing:.16em;font-weight:900}
+.f90-newyear-ticket-brand{margin-top:6px;color:#f3d68f;font-size:28px;text-shadow:0 2px 8px #e9a43a55}
+.f90-ticket-headline{font-family:Georgia,serif;font-size:clamp(21px,5vw,34px);font-style:italic;color:#f1d18b;text-shadow:0 2px 10px #e8a74688}
+.f90-newyear-ticket-year{font-size:clamp(68px,17vw,104px);line-height:1.02;background:linear-gradient(#fff4c8,#e5aa40 48%,#fff1b1 55%,#a84c1b);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #4a1a14) drop-shadow(0 0 16px #d58b3d88)}
+.f90-newyear-ticket h2{font-size:clamp(20px,4.5vw,26px);color:#fff1d4;margin:8px 0 4px}
+.f90-newyear-ticket p{font-size:14px;color:#e8d3a7;margin-bottom:12px}
+.f90-ticket-count-label{font-size:12px;color:#f4d99d;margin:12px 0 7px}
+.f90-ticket-countdown{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 12px}
+.f90-ticket-countdown span{display:grid;min-width:55px;padding:6px 8px;border:1px solid #d9b363;border-radius:8px;background:#08090e;box-shadow:inset 0 0 14px #e4a94724}
+.f90-ticket-countdown b{font-size:24px;color:#fff0bd;font-variant-numeric:tabular-nums}
+.f90-ticket-countdown small{font-size:10px;color:#cbb88e}
+.f90-ticket-countdown i{font-style:normal;color:#f1cf81;font-size:20px}
+.f90-newyear-ticket-stamp{width:56px;height:56px;font-size:11px;margin:0 auto;border-color:#efcc79;color:#f3d48d}
+.f90-ticket-visit{display:flex;justify-content:center;align-items:center;gap:10px;margin:13px auto 0;padding:11px 18px;max-width:310px;border:1px solid #ffe19a;border-radius:999px;background:linear-gradient(180deg,#e83b37,#8e101e 58%,#43050d);color:white!important;text-decoration:none;font-weight:900;box-shadow:0 0 18px #e8a13b77,inset 0 1px #fff7}
+.f90-ticket-visit span{color:#ffe5a5;font-size:18px}
+.f90-ticket-note{display:block;margin-top:10px;color:#c9b68f;font-size:10px}
+@media(max-width:600px){.f90-newyear-banner{min-height:185px}.f90-newyear-banner-inner{width:84%;padding:29px 3px 12px}.f90-newyear-side-copy{right:3%;top:auto;bottom:14%;font-size:9px}.f90-newyear-tree{left:1%;bottom:5%}.f90-newyear-snowman{left:12%;bottom:5%}.f90-newyear-gift{right:1%;bottom:5%}.f90-newyear-banner-inner>i{font-size:clamp(54px,14vw,90px)}.f90-ticket-countdown span{min-width:49px}}
