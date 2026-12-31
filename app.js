@@ -687,6 +687,52 @@
   // One real category per game and one real top-up product per live app.
   // No fake services, no derived purchase prices, and only a small first batch
   // of images to preserve the storefront's mobile loading performance.
+  let f90ChristmasTicker=null,f90ChristmasTimers=[];
+  function campaignMoment(c){
+    const now=Date.now(),start=c.start_at?Date.parse(c.start_at):-Infinity,end=c.end_at?Date.parse(c.end_at):Infinity;
+    return now>=start&&now<end;
+  }
+  function renderChristmasCampaign(config){
+    const c=config?.christmas_2027||{};
+    document.querySelectorAll(".f90-christmas-decoration,.f90-christmas-banner").forEach(x=>x.remove());
+    f90ChristmasTimers.forEach(clearInterval);f90ChristmasTimers=[];
+    if(c.enabled!==true||!campaignMoment(c))return;
+    const layer=document.createElement("div");layer.className="f90-christmas-decoration";layer.setAttribute("aria-hidden","true");
+    if(c.snow_enabled!==false){
+      const frag=document.createDocumentFragment();
+      for(let i=0;i<34;i++){const flake=document.createElement("i");flake.textContent=["❄","❅","·"][i%3];flake.style.left=((i*37)%100)+"%";flake.style.animationDelay="-"+((i*3)%19)+"s";flake.style.animationDuration=(12+(i*7)%14)+"s";flake.style.fontSize=(8+(i%5)*3)+"px";frag.append(flake);}
+      layer.append(frag);
+    }
+    document.body.append(layer);
+    const hero=main.querySelector(".f90-swipe-hero");
+    if(hero&&c.banner_url){
+      const wrap=document.createElement("a");wrap.className="f90-christmas-banner";wrap.href=c.banner_link||"#/";wrap.setAttribute("aria-label","احتفال F90 CARD بالعام الجديد 2027");
+      const img=document.createElement("img");img.src=c.banner_url;img.alt="احتفال F90 CARD بالعام الجديد 2027";img.width=1029;img.height=345;img.loading="eager";wrap.append(img);hero.before(wrap);
+    }
+    if(c.lights_enabled!==false)document.documentElement.classList.add("f90-christmas-lights");else document.documentElement.classList.remove("f90-christmas-lights");
+    if(c.ticket_enabled===false||!S.me?.profile?.id)return;
+    const t=c.surprise_time||"13:00";
+    const [hours,minutes]=t.split(":").map(Number);
+    const tzNow=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const checkTicket=async()=>{
+      const now=new Date(),local=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now).split(":").map(Number);
+      if(local[0]<hours||(local[0]===hours&&local[1]<minutes))return;
+      const key="f90-christmas-ticket-shown:"+tzNow();
+      try{if(sessionStorage.getItem(key)==="1")return;}catch{}
+      try{
+        const ticket=await A.call("christmas.ticket");
+        if(!ticket?.eligible||!ticket?.ticket_number)return;
+        try{sessionStorage.setItem(key,"1");}catch{}
+        showChristmasTicket(c,ticket);
+      }catch(err){console.warn("F90 Christmas ticket",err);}
+    };
+    checkTicket();f90ChristmasTimers.push(setInterval(checkTicket,30000));
+  }
+  function showChristmasTicket(c,ticket){
+    if(!$("modalRoot")||$("modalRoot").children.length||document.getElementById("checkoutForm"))return;
+    const name=S.me?.profile?.display_name||"عميل F90 CARD";
+    modal("تذكرة احتفال F90 CARD",'<article class="f90-christmas-ticket" dir="rtl"><div class="f90-christmas-ticket-top"><img src="'+e(C.safeUrl(S.settings.logo_url)||"./f90-logo.png")+'" alt="F90 CARD"><span>2027</span><h2>'+e(c.ticket_title||"مفاجأة العام الجديد")+'</h2><p>ضيفنا العزيز: <strong>'+e(name)+'</strong></p></div><div class="f90-christmas-ticket-body"><small>تذكرة خاصة باسمك</small><strong class="f90-christmas-discount">'+e(ticket.discount_percent||1.5)+'٪</strong><h3>خصم على أي خدمة داخل الموقع</h3><p>'+e(c.ticket_message||"هدية خاصة من F90 CARD بمناسبة عام 2027.")+'</p><span class="f90-christmas-code">'+e(ticket.ticket_number)+'</span><small>صالح لمرة واحدة فقط حتى نهاية الحملة</small><button class="button full" data-action="christmas-ticket-continue">استمتع بالعرض</button></div></article>');
+  }
   function home() {
     const c = S.settings.config;
     // Show the existing full introduction once per browser, without changing
