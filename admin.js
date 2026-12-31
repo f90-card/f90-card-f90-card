@@ -65,6 +65,7 @@
     ["vip", "مستويات التميّز", "crown", ["manager"]],
     ["promotions", "الشريط الإعلاني", "bell", ["manager"]],
     ["notifications", "إشعارات المتجر", "bell", ["manager"]],
+    ["christmas", "احتفال كريسماس", "sparkles", ["manager"]],
     ["design-center", "التحكم المرئي في الموقع", "edit", ["manager"]],
     ["content-text", "تعديل النصوص", "edit", ["manager"]],
     ["content-images", "إدارة الصور", "grid", ["manager"]],
@@ -182,7 +183,7 @@
       ["العملاء والتجار",["users","traders","agents","leaderboard"]],
       ["الأقسام والكتالوج",["categories","products","banners","providers","integration","infrastructure"]],
       ["المدفوعات والأسعار",["rates","payments","vip","special-settings"]],
-      ["المظهر والمحتوى",["content-text","content-images","content-links","content-backgrounds","content-branding","design-center","promotions","notifications","policies","settings"]],
+      ["المظهر والمحتوى",["content-text","content-images","content-links","content-backgrounds","content-branding","design-center","promotions","notifications","christmas","policies","settings"]],
       ["الإشعارات والإضافات",["media-center","telegram-alerts"]]
     ];
     const link=item=>'<a href="#/'+item[0]+'" class="'+(S.active===item[0]?'active':'')+'">'+I(item[2])+item[1]+'</a>';
@@ -999,6 +1000,31 @@
       ) +
       `<form id="dynamicForm"><div class="editor"><section class="panel">${body}<button class="button" type="submit">حفظ</button></section>${["payments", "promotions"].includes(kind) ? imageEditor(d.image_url || "") : ""}</div></form>`;
   }
+  async function christmasCampaign() {
+    const config = S.settings.config || {};
+    const event = config.christmas_2027 || {};
+    main.innerHTML = head("احتفال كريسماس 2027","إدارة الحملة الموسمية، البنر العلوي، التذكرة الشخصية والخصم.") +
+      '<form id="christmasCampaignForm" class="panel f90-christmas-admin" enctype="multipart/form-data">' +
+      '<div class="f90-christmas-admin-head"><div><span class="eyebrow">F90 CARD · NEW YEAR 2027</span><h2>إعدادات الاحتفال</h2><p>الحملة مستقلة عن إعدادات الإعلانات العادية والثيمات.</p></div><span class="f90-christmas-admin-mark">2027</span></div>' +
+      '<div class="form-section"><h3>تشغيل الحملة</h3>' +
+      check("enabled","تفعيل احتفال كريسماس للزوار والعملاء",event.enabled===true) +
+      check("snow_enabled","تفعيل تساقط الثلوج",event.snow_enabled!==false) +
+      check("lights_enabled","تفعيل إطار الأضواء المتحرك",event.lights_enabled!==false) +
+      check("ticket_enabled","إظهار تذكرة المفاجأة",event.ticket_enabled!==false) +
+      '</div><div class="form-section"><h3>البنر الرئيسي</h3><p class="muted small">المقاس الموصى به 1029 × 345 بكسل. يمكن رفع صورة ثابتة أو GIF متحرك.</p>' +
+      field("banner_url","رابط البنر الحالي","url",event.banner_url||"") +
+      field("banner_file","رفع بنر 2027","file","","accept=\"image/png,image/jpeg,image/webp,image/gif\"") +
+      field("banner_link","رابط عند النقر على البنر","url",event.banner_link||"") +
+      '</div><div class="form-section"><h3>موعد المفاجأة والخصم</h3>' +
+      field("start_at","موعد بداية العرض (توقيت عمّان)","datetime-local",event.start_at?new Date(event.start_at).toISOString().slice(0,16):"") +
+      field("end_at","موعد نهاية العرض","datetime-local",event.end_at?new Date(event.end_at).toISOString().slice(0,16):"") +
+      '<div class="field-row">'+field("surprise_time","ساعة المفاجأة","time",event.surprise_time||"13:00")+
+      field("discount_percent","نسبة الخصم %","number",event.discount_percent??1.5,'required min="0.01" max="10" step="0.01"')+'</div>' +
+      field("ticket_title","عنوان التذكرة","text",event.ticket_title||"مفاجأة العام الجديد") +
+      field("ticket_message","رسالة التذكرة","textarea",event.ticket_message||"هدية خاصة من F90 CARD بمناسبة عام 2027.") +
+      '<p class="muted small">يصدر النظام تذكرة واحدة لكل حساب. الخصم لا يعمل إلا عند توفره في قاعدة البيانات وضمن وقت الحملة، ويُستهلك مرة واحدة فقط.</p>' +
+      '</div><div class="actions"><button class="button" type="submit">حفظ إعدادات الاحتفال</button><button class="button secondary" type="button" data-action="christmas-preview">معاينة التذكرة</button></div></form>';
+  }
   async function settings() {
     const d = S.settings,
       c = d.config;
@@ -1489,6 +1515,33 @@
     await configSave({ [key]: rows });
     publicListPage(kind);
     toast("تم الحفظ");
+  }
+  async function saveChristmasCampaign(form,d) {
+    const file=d.banner_file?.size ? (await A.upload(d.banner_file,"f90-images","banners")).url : "";
+    const previous=S.settings.config.christmas_2027||{};
+    const start=d.start_at?new Date(d.start_at).toISOString():null;
+    const end=d.end_at?new Date(d.end_at).toISOString():null;
+    if(start&&end&&Date.parse(end)<=Date.parse(start)) throw new Error("موعد نهاية الحملة يجب أن يكون بعد بدايتها");
+    const percent=Number(d.discount_percent);
+    if(!Number.isFinite(percent)||percent<=0||percent>10) throw new Error("نسبة الخصم يجب أن تكون بين 0 و10٪");
+    const url=String(d.banner_url||"").trim();
+    if(url&&!/^https:\/\//i.test(url)) throw new Error("رابط البنر يجب أن يبدأ بـ HTTPS");
+    await A.call("staff.christmas.save",{campaign:{
+      enabled:form.elements.enabled.checked,
+      snow_enabled:form.elements.snow_enabled.checked,
+      lights_enabled:form.elements.lights_enabled.checked,
+      ticket_enabled:form.elements.ticket_enabled.checked,
+      banner_url:file||url||previous.banner_url||"",
+      banner_link:String(d.banner_link||"").trim(),
+      start_at:start,end_at:end,
+      surprise_time:d.surprise_time||"13:00",
+      discount_percent:percent,
+      ticket_title:String(d.ticket_title||"").trim().slice(0,100),
+      ticket_message:String(d.ticket_message||"").trim().slice(0,500)
+    }});
+    await refreshSettings();
+    toast("تم حفظ إعدادات احتفال كريسماس");
+    christmasCampaign();
   }
   async function saveSettings(form, d) {
     const c = S.settings.config;
@@ -2198,6 +2251,7 @@
         ["payments", "promotions", "notifications"].includes(page)
       )
         publicListPage(page);
+      else if (page === "christmas") await christmasCampaign();
       else if (page === "settings") await settings();
       else if (page === "salary-requests") {
         main.innerHTML=head("طلبات رواتب Xena Live","طلبات السحب مستقلة عن بقية الإيداعات، ويمكنك اعتمادها أو رفضها بعد فحص الإيصال.");
@@ -2239,6 +2293,7 @@
     }
     if (form.id === "catalogForm") return saveCatalog(form, d);
     if (form.id === "dynamicForm") return saveDynamic(form, d);
+    if (form.id === "christmasCampaignForm") return saveChristmasCampaign(form,d);
     if (form.id === "settingsForm") return saveSettings(form, d);
     if (form.id === "designCenterForm") return saveVisualDesign(form, d);
     if (form.id === "mediaCenterForm") return saveMediaCenter(form,d);
